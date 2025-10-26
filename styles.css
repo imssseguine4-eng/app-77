@@ -1,0 +1,316 @@
+/* --- Global Styles & Variables --- */
+:root {
+    --primary-color: #007bff; /* A clean, modern blue */
+    --background-color: #ffffff;
+    --secondary-background-color: #f8f9fa;
+    --text-color: #495057;
+    --heading-color: #212529;
+    --border-color: #dee2e6;
+    --body-font: 'Inter', sans-serif;
+    --container-width: 1200px;
+    --border-radius: 4px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--body-font);
+    line-height: 1.65;
+    color: var(--text-color);
+    background-color: var(--background-color);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+h1, h2, h3 {
+    font-family: var(--body-font);
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 1rem;
+    color: var(--heading-color);
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.25rem; }
+
+p {
+    margin-bottom: 1rem;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.2s ease-in-out;
+}
+
+a:hover {
+    color: var(--heading-color);
+    text-decoration: underline;
+}
+
+ul {
+    list-style: none;
+}
+
+/* --- Header & Navigation --- */
+.site-header {
+    background-color: var(--background-color);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 0;
+}
+
+.site-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.site-header .logo a {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--heading-color);
+    text-decoration: none;
+}
+.site-header .logo a:hover {
+    text-decoration: none;
+    color: var(--primary-color);
+}
+
+.main-nav ul {
+    display: flex;
+    gap: 25px;
+}
+
+.main-nav a {
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--text-color);
+    padding-bottom: 5px;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+/* --- Main Content Layout --- */
+main.container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 50px;
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+@media (min-width: 992px) {
+    main.container {
+        grid-template-columns: minmax(0, 2.5fr) minmax(0, 1fr);
+    }
+}
+
+/* --- Hero Section --- */
+.hero {
+    text-align: left;
+    padding: 2rem;
+    background-color: var(--secondary-background-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    margin-bottom: 2rem;
+}
+
+.hero h1 {
+    font-size: 2.2rem;
+}
+
+/* --- Blog Articles Grid --- */
+.articles-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+}
+
+@media (min-width: 768px) {
+    .articles-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.article-card {
+    background-color: var(--background-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.3s ease;
+}
+
+.article-card:hover {
+    border-color: var(--primary-color);
+}
+
+.article-card h3 {
+    margin-top: 0;
+}
+
+.article-card p {
+    flex-grow: 1;
+    font-size: 0.95rem;
+}
+
+.read-more {
+    font-weight: 700;
+    align-self: flex-start;
+}
+
+/* --- Article Page --- */
+.article-header {
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+}
+
+.article-header h1 {
+    font-size: 2.5rem;
+}
+
+.article-meta {
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+.article-meta a {
+    color: var(--text-color);
+    font-weight: 700;
+}
+.article-meta a:hover {
+    color: var(--primary-color);
+}
+
+.article-content h2 {
+    margin-top: 2.5rem;
+    font-size: 1.75rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.5rem;
+}
+
+.article-content ul {
+    list-style-type: disc;
+    padding-left: 20px;
+    margin-bottom: 1rem;
+}
+
+.article-content ul li {
+    padding-left: 5px;
+    margin-bottom: 0.5rem;
+}
+
+.article-content blockquote {
+    border-left: 3px solid var(--primary-color);
+    padding: 1rem 1.5rem;
+    margin: 2rem 0;
+    font-style: italic;
+    color: var(--heading-color);
+    background-color: var(--secondary-background-color);
+}
+
+/* --- Sidebar --- */
+.sidebar .widget {
+    background-color: var(--secondary-background-color);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
+    margin-bottom: 30px;
+}
+
+.sidebar .widget h3 {
+    font-size: 1.1rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.widget-list li {
+    margin-bottom: 10px;
+}
+
+.widget-list a {
+    font-weight: 400;
+    color: var(--text-color);
+}
+
+/* --- Footer --- */
+.site-footer {
+    background-color: var(--heading-color);
+    color: var(--secondary-background-color);
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: 40px;
+}
+
+.site-footer p {
+    margin: 0.5rem 0 0;
+    font-size: 0.9rem;
+    color: #adb5bd;
+}
+
+.site-footer .footer-links {
+    margin-bottom: 1rem;
+}
+
+.site-footer .footer-links a {
+    color: var(--secondary-background-color);
+    margin: 0 10px;
+    font-weight: 400;
+}
+
+.site-footer .footer-links a:hover {
+    text-decoration: underline;
+}
+
+/* --- Utility & Other Pages --- */
+.page-header {
+    padding-bottom: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 2rem;
+}
+
+.content-section {
+    background: var(--background-color);
+    padding: 2rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+}
+
+.content-section p, .content-section ul {
+    max-width: 800px;
+}
+.offers-grid .article-card {
+    text-align: center;
+    padding: 2rem;
+}
+.offers-grid .article-card h3 a {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--heading-color);
+}
+.offers-grid .article-card h3 a:hover {
+    color: var(--primary-color);
+    text-decoration: none;
+}
